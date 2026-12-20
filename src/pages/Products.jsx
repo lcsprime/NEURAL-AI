@@ -27,7 +27,7 @@ export function Products() {
       <PageIntro
         kicker="Products"
         title="The EVMS suite."
-        image="/images/scene-ai.jpg"
+        image="/images/page-products.jpg"
         tone="day"
         lede="AI hiring platforms we use in our own staffing work, built in collaboration with LCS Prime."
       />

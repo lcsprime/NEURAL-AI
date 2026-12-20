@@ -15,7 +15,7 @@ export function Staffing() {
       <PageIntro
         kicker="IT staffing"
         title="Additional engineers."
-        image="/images/practice-staffing.jpg"
+        image="/images/page-staffing.jpg"
         tone="day"
         lede="Pre-screened IT talent, placed against a role written for the program. C2C, W2, and contract-to-hire."
       />

@@ -16,7 +16,7 @@ export function Capabilities() {
       <PageIntro
         kicker="Services"
         title="What we do."
-        image="/images/page-technologies.jpg"
+        image="/images/page-services.jpg"
         lede="Strategy, cloud, security, networks, data, product engineering, and IT staffing, carried from the plan through implementation."
       />
 

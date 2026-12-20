@@ -5,7 +5,7 @@ import { capabilityImage } from "../slides";
 
 const slides = [
   {
-    image: "/images/page-staffing.jpg",
+    image: "/images/hero-firm.jpg",
     kicker: "Irving, Texas",
     title: "A firm, not a vendor.",
     text: "The people who scope the work stay on it, from the plan through implementation.",
@@ -13,7 +13,7 @@ const slides = [
     cta: "About the firm",
   },
   {
-    image: "/images/scene-cloud.jpg",
+    image: "/images/hero-cloud.jpg",
     kicker: "Cloud and infrastructure",
     title: "The platforms the business already runs on.",
     text: "AWS, Microsoft Azure, Google Cloud, and the network under them.",
@@ -21,7 +21,7 @@ const slides = [
     cta: "See cloud work",
   },
   {
-    image: "/images/work-strategy.jpg",
+    image: "/images/hero-strategy.jpg",
     kicker: "Strategy and delivery",
     title: "Advice that continues into the build.",
     text: "Strategy, security, data, and the systems your team will operate.",
@@ -158,7 +158,7 @@ export function Home() {
       <section className="home-section home-why">
         <div className="wrap why-grid">
           <div className="why-media">
-            <img src="/images/sector-services.jpg" alt="" loading="lazy" />
+            <img src="/images/why-team.jpg" alt="" loading="lazy" />
             <div className="why-badge">
               <strong>Irving, Texas</strong>
               <span>Serving organizations across the US since 2024</span>

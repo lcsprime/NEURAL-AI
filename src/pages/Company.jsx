@@ -9,7 +9,7 @@ export function Company() {
       <PageIntro
         kicker="Company"
         title="The firm."
-        image="/images/work-change.jpg"
+        image="/images/page-company.jpg"
         tone="day"
         lede="An IT consulting firm in Irving, Texas. We plan, implement, and run the systems the business depends on."
       />
