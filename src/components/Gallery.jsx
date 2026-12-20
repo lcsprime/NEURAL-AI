@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-export function HeroCarousel({ slides }) {
+export function HeroSplit({ eyebrow, title, accent, text, facts, slides }) {
   const [index, setIndex] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
 
@@ -13,63 +13,79 @@ export function HeroCarousel({ slides }) {
     if (userPaused || slides.length < 2) return undefined;
     const timer = window.setInterval(() => {
       setIndex((current) => (current + 1) % slides.length);
-    }, 5000);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, [userPaused, slides.length]);
-
-  function go(next) {
-    setIndex((next + slides.length) % slides.length);
-  }
 
   const slide = slides[index];
 
   return (
-    <section
-      className="hero-carousel"
-      aria-roledescription="carousel"
-      aria-label="Introduction"
-    >
-      {slides.map((item, itemIndex) => (
-        <div key={item.kicker} className={itemIndex === index ? "hero-slide on" : "hero-slide"} aria-hidden={itemIndex !== index}>
-          <img src={item.image} alt="" />
+    <section className="hero-split" aria-label="Introduction">
+      <div className="wrap hero-split-grid">
+        <div className="hero-split-copy">
+          <p className="eyebrow eyebrow-line">{eyebrow}</p>
+          <h1>
+            {title} <span className="accent-word">{accent}</span>
+          </h1>
+          <p className="lede">{text}</p>
+          <div className="actions">
+            <Link className="btn btn-primary" to="/contact">
+              Request a consultation
+            </Link>
+            <Link className="btn btn-line btn-quiet" to="/capabilities">
+              Explore services
+            </Link>
+          </div>
+          <dl className="hero-stats">
+            {facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.value}</dt>
+                <dd>{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      ))}
-      <div className="wrap hero-copy">
-        <p className="eyebrow">{slide.kicker}</p>
-        <h1>{slide.title}</h1>
-        <p className="lede">{slide.text}</p>
-        <div className="actions">
-          <Link className="btn btn-light" to={slide.to}>
-            {slide.cta}
-          </Link>
-          <Link className="btn btn-ghost" to="/capabilities">
-            View capabilities
-          </Link>
-        </div>
-      </div>
-      <div className="hero-controls">
-        <button type="button" onClick={() => go(index - 1)} aria-label="Previous slide">
-          Prev
-        </button>
-        <div className="hero-dots" role="tablist" aria-label="Slides">
+
+        <figure className="hero-visual" aria-roledescription="carousel" aria-label="Our work">
           {slides.map((item, itemIndex) => (
-            <button
-              key={item.kicker}
-              type="button"
-              role="tab"
-              aria-selected={itemIndex === index}
-              aria-label={item.kicker}
-              className={itemIndex === index ? "on" : undefined}
-              onClick={() => setIndex(itemIndex)}
-            />
+            <div key={item.kicker} className={itemIndex === index ? "hero-shot on" : "hero-shot"} aria-hidden={itemIndex !== index}>
+              <img src={item.image} alt="" />
+            </div>
           ))}
-        </div>
-        <button type="button" aria-pressed={userPaused} onClick={() => setUserPaused((value) => !value)}>
-          {userPaused ? "Play" : "Pause"}
-        </button>
-        <button type="button" onClick={() => go(index + 1)} aria-label="Next slide">
-          Next
-        </button>
+          <figcaption className="hero-card">
+            <span className="hero-card-tag">
+              <span className="live-dot" aria-hidden="true" />
+              {slide.kicker}
+            </span>
+            <strong>{slide.title}</strong>
+            <span>{slide.text}</span>
+            <Link to={slide.to}>{slide.cta}</Link>
+          </figcaption>
+          <div className="hero-visual-controls">
+            <div className="hero-dots" role="tablist" aria-label="Slides">
+              {slides.map((item, itemIndex) => (
+                <button
+                  key={item.kicker}
+                  type="button"
+                  role="tab"
+                  aria-selected={itemIndex === index}
+                  aria-label={item.kicker}
+                  className={itemIndex === index ? "on" : undefined}
+                  onClick={() => setIndex(itemIndex)}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              className="hero-pause"
+              aria-pressed={userPaused}
+              aria-label={userPaused ? "Play slides" : "Pause slides"}
+              onClick={() => setUserPaused((value) => !value)}
+            >
+              {userPaused ? "Play" : "Pause"}
+            </button>
+          </div>
+        </figure>
       </div>
     </section>
   );

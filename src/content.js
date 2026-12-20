@@ -11,11 +11,50 @@ export const site = {
 };
 
 export const nav = [
-  { to: "/capabilities", label: "Capabilities" },
-  { to: "/technologies", label: "Technologies" },
+  { to: "/capabilities", label: "Services" },
   { to: "/industries", label: "Industries" },
   { to: "/staffing", label: "Staffing" },
+  { to: "/products", label: "Products" },
   { to: "/company", label: "Company" },
+];
+
+export const products = [
+  {
+    slug: "hire",
+    name: "EVMS Hire",
+    url: "https://hire.evms.lcsprime.com",
+    host: "hire.evms.lcsprime.com",
+    tag: "AI recruiting",
+    title: "Hire the right people, faster and fairer.",
+    summary:
+      "Every resume is parsed and matched to your must-haves with visible evidence, so your team works a clean shortlist instead of a pile of applications.",
+    points: [
+      "Resume parsing and requirement-by-requirement matching",
+      "AI shortlist with evidence; a person makes every decision",
+      "Vendor portal for prime vendors, no partner logins needed",
+      "Pipeline, audit trail, and hiring analytics in one workspace",
+    ],
+    price: "From $199 a month",
+    cta: "Visit EVMS Hire",
+  },
+  {
+    slug: "evaluate",
+    name: "EVMS Evaluate",
+    url: "https://evaluate.evms.lcsprime.com",
+    host: "evaluate.evms.lcsprime.com",
+    tag: "AI skills assessment",
+    title: "See how candidates really work with AI.",
+    summary:
+      "A 20-minute, proctored debugging screen. Candidates fix two bugs with an AI assistant on a strict token budget, and you get a scorecard that shows who understands the code.",
+    points: [
+      "Two bugs per exam, generated for your stack",
+      "Limited AI tokens: precise instructions score highest",
+      "Full-screen, locked-down workspace with focus-loss flags",
+      "Scorecard with the full AI conversation, live as they work",
+    ],
+    price: "3 free evaluations to start",
+    cta: "Visit EVMS Evaluate",
+  },
 ];
 
 export const practices = [
@@ -546,10 +585,15 @@ export const topics = [
   "C++ or Go engineering",
   "Digital transformation",
   "IT staffing",
+  "EVMS Hire or EVMS Evaluate",
   "Not sure yet",
 ];
 
 export const topicAliases = {
+  evms: "EVMS Hire or EVMS Evaluate",
+  hire: "EVMS Hire or EVMS Evaluate",
+  evaluate: "EVMS Hire or EVMS Evaluate",
+  products: "EVMS Hire or EVMS Evaluate",
   cpp: "C++ or Go engineering",
   golang: "C++ or Go engineering",
   go: "C++ or Go engineering",
@@ -611,14 +655,9 @@ export const pageMeta = {
       "Neural AI Computing is an IT consulting firm in Irving, Texas. Strategy, cloud, security, networks, data, and the product work that follows.",
   },
   "/capabilities": {
-    title: "Capabilities — Neural AI Computing",
+    title: "Services — Neural AI Computing",
     description:
       "IT strategy, cloud, security, networks, data, product development, and the related engineering work.",
-  },
-  "/technologies": {
-    title: "Technologies — Neural AI Computing",
-    description:
-      "The languages, cloud, data, security, infrastructure, and specialized platforms we implement.",
   },
   "/industries": {
     title: "Industries — Neural AI Computing",
@@ -629,6 +668,11 @@ export const pageMeta = {
     title: "IT Staffing — Neural AI Computing",
     description:
       "Additional engineers and specialists, placed against a written role for a scoped technology program.",
+  },
+  "/products": {
+    title: "Products — EVMS Hire and EVMS Evaluate | Neural AI Computing",
+    description:
+      "EVMS Hire and EVMS Evaluate: AI hiring platforms from Neural AI Computing, built in collaboration with LCS Prime.",
   },
   "/company": {
     title: "Company — Neural AI Computing",

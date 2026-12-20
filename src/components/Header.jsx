@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { industries, site, technologies } from "../content";
+import { capabilities, industries, site } from "../content";
 
 function releaseFocus(event) {
   const root = event.currentTarget;
@@ -32,31 +32,21 @@ function Menu({ menu }) {
   );
 }
 
-const featured = technologies.filter((item) => item.featured);
-
 const menus = [
+  {
+    label: "Services",
+    to: "/capabilities",
+    items: [
+      ...capabilities
+        .filter((item) => item.slug !== "staffing")
+        .map((item) => ({ label: item.title, to: `/capabilities#${item.slug}` })),
+      { label: "Technology stack", to: "/capabilities#technologies" },
+    ],
+  },
   {
     label: "Industries",
     to: "/industries",
     items: industries.map((item) => ({ label: item.title, to: `/industries#${item.slug}` })),
-  },
-  {
-    label: "Technologies",
-    to: "/technologies",
-    items: [
-      { label: "Overview", to: "/technologies" },
-      ...featured.map((item) => ({ label: item.name, to: `/technologies#${item.slug}` })),
-    ],
-  },
-  {
-    label: "Company",
-    to: "/company",
-    items: [
-      { label: "About the firm", to: "/company" },
-      { label: "Capabilities", to: "/capabilities" },
-      { label: "Staffing", to: "/staffing" },
-      { label: "Contact", to: "/contact" },
-    ],
   },
 ];
 
@@ -86,7 +76,7 @@ export function Header() {
     <header className="site-header">
       <div className="wrap nav-bar">
         <Link to="/" className="brand" aria-label={`${site.name} home`}>
-          <img className="mark" src="/favicon.svg?v=3" alt="" width="30" height="30" />
+          <img className="mark" src="/logo-mark.png?v=4" alt="" width="44" height="30" />
           <span className="brand-name">{site.name}</span>
         </Link>
         <button
@@ -106,11 +96,12 @@ export function Header() {
           </svg>
         </button>
         <nav id="site-nav" className={open ? "site-nav open" : "site-nav"} aria-label="Primary">
-          {menus.slice(0, 2).map((menu) => (
+          {menus.map((menu) => (
             <Menu key={menu.label} menu={menu} />
           ))}
-          <NavLink to="/capabilities">Capabilities</NavLink>
-          <Menu menu={menus[2]} />
+          <NavLink to="/staffing">Staffing</NavLink>
+          <NavLink to="/products">Products</NavLink>
+          <NavLink to="/company">Company</NavLink>
           <NavLink className="nav-cta" to="/contact">
             Get started
           </NavLink>

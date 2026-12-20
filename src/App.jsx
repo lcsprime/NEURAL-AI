@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { pageMeta, site } from "./content";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { CtaBand } from "./components/Products";
 import { siteImages } from "./slides";
 
 function PreloadImages() {
@@ -18,7 +19,10 @@ function PreloadImages() {
       image.onerror = next;
       image.src = src;
     };
-    for (let lane = 0; lane < 6; lane += 1) next();
+    const timer = window.setTimeout(() => {
+      for (let lane = 0; lane < 2; lane += 1) next();
+    }, 2500);
+    return () => window.clearTimeout(timer);
   }, []);
   return null;
 }
@@ -57,6 +61,12 @@ function ScrollManager() {
   return null;
 }
 
+function PageEnd() {
+  const { pathname } = useLocation();
+  if (pathname === "/contact" || !pageMeta[pathname]) return null;
+  return <CtaBand />;
+}
+
 export default function App() {
   return (
     <>
@@ -68,6 +78,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Outlet />
+        <PageEnd />
       </main>
       <Footer />
     </>

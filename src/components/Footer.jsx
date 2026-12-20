@@ -1,18 +1,25 @@
 import { Link } from "react-router-dom";
-import { capabilities, site, technologies } from "../content";
+import { capabilities, products, site, technologies } from "../content";
 import { Visitors } from "./Visitors";
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
       <div className="wrap foot-grid">
         <div>
-          <p className="foot-name">{site.legal}</p>
-          <p>IT consulting in {site.location}.</p>
+          <p className="foot-name">
+            <span className="foot-mark">
+              <img src="/logo-mark.png?v=4" alt="" width="30" height="20" />
+            </span>
+            {site.legal}
+          </p>
+          <p>IT consulting, staffing, and product engineering in {site.location}.</p>
+          <a className="foot-social" href="https://www.linkedin.com/company/neural-ai-computing-2024/" target="_blank" rel="noreferrer">
+            Follow us on LinkedIn
+          </a>
         </div>
         <div>
-          <h2>Capabilities</h2>
+          <h2>Services</h2>
           <ul>
             {capabilities.slice(0, 6).map((item) => (
               <li key={item.slug}>
@@ -28,11 +35,32 @@ export function Footer() {
               .filter((item) => item.featured)
               .map((item) => (
                 <li key={item.slug}>
-                  <Link to={`/technologies#${item.slug}`}>{item.name}</Link>
+                  <Link to={`/capabilities#${item.slug}`}>{item.name}</Link>
                 </li>
               ))}
             <li>
-              <Link to="/technologies">Full technology index</Link>
+              <Link to="/capabilities#technologies">Full technology stack</Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Products</h2>
+          <ul>
+            {products.map((item) => (
+              <li key={item.slug}>
+                <a href={item.url} target="_blank" rel="noreferrer">
+                  {item.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link to="/products">All products</Link>
+            </li>
+            <li className="foot-collab">
+              In collaboration with{" "}
+              <a href={site.partner.url} target="_blank" rel="noreferrer">
+                {site.partner.name}
+              </a>
             </li>
           </ul>
         </div>
@@ -59,7 +87,7 @@ export function Footer() {
       </div>
       <div className="wrap legal">
         <p>
-          © {year} {site.legal}. All rights reserved.
+          © {site.legal}. All rights reserved.
         </p>
         <Visitors />
         <a href="#main">Back to top</a>

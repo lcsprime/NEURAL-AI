@@ -1,14 +1,14 @@
 import { capabilities, industries, technologies } from "./content";
 
 export const capabilityImage = {
-  strategy: "/images/scene-advisory.jpg",
-  "product-development": "/images/practice-product.jpg",
-  cloud: "/images/scene-cloud.jpg",
-  security: "/images/practice-security.jpg",
-  network: "/images/scene-network.jpg",
-  data: "/images/scene-data.jpg",
+  strategy: "/images/work-strategy.jpg",
+  "product-development": "/images/scene-code.jpg",
+  cloud: "/images/work-cloud.jpg",
+  security: "/images/work-security.jpg",
+  network: "/images/work-network.jpg",
+  data: "/images/work-data.jpg",
   iot: "/images/practice-iot.jpg",
-  transformation: "/images/scene-pipeline.jpg",
+  transformation: "/images/work-change.jpg",
   staffing: "/images/practice-staffing.jpg",
 };
 
@@ -192,28 +192,15 @@ const listed = [
 
 export const siteImages = [
   ...new Set([
-    "/images/hero-studio.jpg",
-    "/images/practice-cloud.jpg",
-    "/images/scene-pipeline.jpg",
-    "/images/rail-strategy.jpg",
-    "/images/rail-cloud.jpg",
-    "/images/rail-security.jpg",
-    "/images/rail-network.jpg",
-    "/images/rail-data.jpg",
-    "/images/rail-change.jpg",
-    "/images/rail-health.jpg",
-    "/images/rail-finance.jpg",
-    "/images/rail-factory.jpg",
-    "/images/rail-services.jpg",
-    "/images/rail-retail.jpg",
-    "/images/rail-education.jpg",
-    "/images/page-capabilities.jpg",
+    "/images/page-staffing.jpg",
+    "/images/scene-cloud.jpg",
+    "/images/work-strategy.jpg",
     "/images/page-technologies.jpg",
     "/images/page-industries.jpg",
-    "/images/page-company.jpg",
+    "/images/practice-staffing.jpg",
+    "/images/scene-ai.jpg",
+    "/images/work-change.jpg",
     "/images/page-contact.jpg",
-    "/images/page-staffing.jpg",
-    "/favicon.svg",
-    ...listed,
+    ...Object.values(capabilityImage),
   ]),
 ];

@@ -91,6 +91,10 @@ export function Contact() {
               <dd>Requests for additional engineers start on the staffing page.</dd>
             </div>
             <div>
+              <dt>Products</dt>
+              <dd>Questions about EVMS Hire or EVMS Evaluate are welcome here too.</dd>
+            </div>
+            <div>
               <dt>This form</dt>
               <dd>It opens your email application. Messages are not stored on this website.</dd>
             </div>
@@ -110,7 +114,11 @@ export function Contact() {
               </p>
             </div>
           ) : (
-            <form className="form" onSubmit={submit} noValidate>
+            <form className="form form-card" onSubmit={submit} noValidate>
+              <div className="form-head">
+                <h2>Start a conversation</h2>
+                <p>Fields marked * are required.</p>
+              </div>
               {Object.values(errors).some(Boolean) ? (
                 <p className="form-error" role="alert">
                   Check the highlighted fields before preparing the email.
@@ -187,7 +195,7 @@ export function Contact() {
                 />
                 {errors.message ? <p id="message-error" className="field-error">{errors.message}</p> : null}
               </div>
-              <button className="btn" type="submit">
+              <button className="btn btn-primary" type="submit">
                 Prepare email
               </button>
               <p className="form-note">

@@ -15,9 +15,9 @@ export function Staffing() {
       <PageIntro
         kicker="IT staffing"
         title="Additional engineers."
-        image="/images/page-staffing.jpg"
+        image="/images/practice-staffing.jpg"
         tone="day"
-        lede="Placed against a role written for the program."
+        lede="Pre-screened IT talent, placed against a role written for the program. C2C, W2, and contract-to-hire."
       />
 
       <div className="wrap follow">
@@ -41,8 +41,26 @@ export function Staffing() {
               </li>
             ))}
           </ol>
+          <div className="tool-callout">
+            <p className="kicker">Screened with our own tools</p>
+            <p>
+              Candidates are matched to the role with{" "}
+              <a href="https://hire.evms.lcsprime.com" target="_blank" rel="noreferrer">
+                EVMS Hire
+              </a>{" "}
+              and can be assessed with{" "}
+              <a href="https://evaluate.evms.lcsprime.com" target="_blank" rel="noreferrer">
+                EVMS Evaluate
+              </a>
+              , hiring platforms built in collaboration with {site.partner.name}. Every profile we submit is
+              L1-screened first.
+            </p>
+            <Link className="text-link" to="/products">
+              About our products
+            </Link>
+          </div>
           <div className="actions space-top">
-            <Link className="btn" to="/contact?topic=staffing">
+            <Link className="btn btn-primary" to="/contact?topic=staffing">
               Request staffing
             </Link>
           </div>
